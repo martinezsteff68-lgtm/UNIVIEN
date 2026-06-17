@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIVIEN - Docentes</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen">
+    <nav class="bg-[#0d47a1] text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-[#fdbc11] rounded-full flex items-center justify-center font-bold text-[#0d47a1]">U</div>
+                <span class="text-xl font-bold tracking-wider text-[#fdbc11]">UNIVIEN</span>
+            </div>
+            <div class="space-x-4 font-medium text-sm md:text-base flex flex-wrap gap-x-4 gap-y-1">
+                <a href="index.html" class="hover:text-[#fdbc11] transition">Inicio</a>
+                <a href="estudiantes.html" class="hover:text-[#fdbc11] transition">Estudiantes</a>
+                <a href="facultades.html" class="hover:text-[#fdbc11] transition">Facultades</a>
+                <a href="carreras.html" class="hover:text-[#fdbc11] transition">Carreras</a>
+                <a href="docentes.html" class="border-b-2 border-[#fdbc11] pb-1">Docentes</a>
+                <a href="materias.html" class="hover:text-[#fdbc11] transition">Materias</a>
+                <a href="reportes.html" class="hover:text-[#fdbc11] transition">Reportes</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container mx-auto px-4 py-10 max-w-4xl">
+        <h1 class="text-2xl font-bold text-[#0d47a1] mb-6">Administración de Docentes</h1>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+            <h2 class="text-lg font-semibold mb-4 text-gray-700">Registrar Nuevo Profesor</h2>
+            <form id="formDocente" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <input type="text" id="nombre" placeholder="Nombre del Docente" required class="p-2 border border-gray-300 rounded-lg text-sm">
+                <input type="text" id="especialidad" placeholder="Especialidad" required class="p-2 border border-gray-300 rounded-lg text-sm">
+                <button type="submit" class="bg-[#0d47a1] text-white py-2 rounded-lg font-semibold hover:bg-blue-900 text-sm">Guardar</button>
+            </form>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <h2 class="text-lg font-semibold mb-4 text-gray-700">Docentes Registrados</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead><tr class="bg-gray-100 text-[#0d47a1]"><th class="p-3 border-b">ID</th><th class="p-3 border-b">Nombre</th><th class="p-3 border-b">Especialidad</th></tr></thead>
+                    <tbody id="listaDocentes"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script>
+        const SUPABASE_URL = "https://zwgianiznwtygdxoxrau.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3Z2lhbml6bnd0eWdkeG94cmF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2NDM0NzEsImV4cCI6MjA5NzIxOTQ3MX0.F5JuLcJN53jnScvfVz0b7de25SP83fIhldCXOKcU7do";
+        
+        const miSupabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+
+        async function listarDocentes() {
+            const { data } = await miSupabase.from('docentes').select('*').order('id', { ascending: true });
+            document.getElementById('listaDocentes').innerHTML = data ? data.map(d => `<tr class="border-b"><td class="p-3 text-gray-500">${d.id}</td><td class="p-3 font-medium text-gray-800">${d.nombre}</td><td class="p-3 text-gray-600">${d.especialidad}</td></tr>`).join('') : '';
+        }
+        document.getElementById('formDocente').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const specialty = document.getElementById('especialidad').value;
+            const { error } = await miSupabase.from('docentes').insert([{ nombre, especialidad: specialty }]);
+            if(error) alert("Error: " + error.message);
+            else { alert("¡Guardado con éxito! 🚀"); document.getElementById('formDocente').reset(); listarDocentes(); }
+        });
+        window.onload = listarDocentes;
+    </script>
+</body>
+</html>

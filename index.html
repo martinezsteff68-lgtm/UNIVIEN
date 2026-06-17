@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIVIEN - Inicio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen flex flex-col">
+
+    <!-- NAVBAR UNIFICADO -->
+    <nav class="bg-[#0d47a1] text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-[#fdbc11] rounded-full flex items-center justify-center font-bold text-[#0d47a1]">U</div>
+                <span class="text-xl font-bold tracking-wider text-[#fdbc11]">UNIVIEN</span>
+            </div>
+            <nav class="bg-[#0d47a1] text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-[#fdbc11] rounded-full flex items-center justify-center font-bold text-[#0d47a1]">U</div>
+            <span class="text-xl font-bold tracking-wider text-[#fdbc11]">UNIVIEN</span>
+        </div>
+        <div class="space-x-4 font-medium text-sm md:text-base flex flex-wrap gap-x-4 gap-y-1">
+            <a href="index.html" class="hover:text-[#fdbc11] transition">Inicio</a>
+            <a href="estudiantes.html" class="hover:text-[#fdbc11] transition">Estudiantes</a>
+            <a href="facultades.html" class="hover:text-[#fdbc11] transition">Facultades</a>
+            <a href="carreras.html" class="hover:text-[#fdbc11] transition">Carreras</a>
+            <a href="docentes.html" class="hover:text-[#fdbc11] transition">Docentes</a>
+            <a href="materias.html" class="hover:text-[#fdbc11] transition">Materias</a>
+            <a href="inscripciones.html" class="hover:text-[#fdbc11] transition">Inscripciones</a>
+            <a href="calificaciones.html" class="hover:text-[#fdbc11] transition">Calificaciones</a>
+            <a href="horarios.html" class="hover:text-[#fdbc11] transition">Horarios</a>
+            <a href="reportes.html" class="hover:text-[#fdbc11] transition">Reportes</a>
+        </div>
+    </div>
+</nav>
+        
+           
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="flex-grow container mx-auto px-4 py-12 max-w-4xl">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-extrabold text-[#0d47a1] mb-3">SISTEMA DE GESTIÓN ACADÉMICA</h1>
+            <p class="text-gray-600 text-lg">Panel de Control General - Universidad UNIVIEN</p>
+            <div class="w-24 h-1 bg-[#fdbc11] mx-auto mt-4 rounded"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <!-- Tarjeta 1 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-[#0d47a1] mb-2">Estudiantes</h2>
+                    <p class="text-gray-500 text-sm mb-6">Gestiona y da de alta a los estudiantes matriculados en la institución.</p>
+                </div>
+                <a href="estudiantes.html" class="w-full text-center bg-[#0d47a1] text-white py-2.5 rounded-lg font-semibold hover:bg-blue-900 transition">
+                    Ver Estudiantes
+                </a>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-[#0d47a1] mb-2">Otras 7 Tablas</h2>
+                    <p class="text-gray-500 text-sm mb-6">Módulos unificados para Facultades, Carreras, Docentes, Materias y Notas.</p>
+                </div>
+                <a href="mantenimientos.html" class="w-full text-center bg-gray-800 text-white py-2.5 rounded-lg font-semibold hover:bg-gray-900 transition">
+                    Mantenimientos
+                </a>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-[#0d47a1] mb-2">Reportes</h2>
+                    <p class="text-gray-500 text-sm mb-6">Visualiza los gráficos analíticos con consultas relacionales en tiempo real.</p>
+                </div>
+                <a href="reportes.html" class="w-full text-center bg-[#fdbc11] text-[#0d47a1] py-2.5 rounded-lg font-bold hover:bg-amber-400 transition">
+                    Ver Reportes (JOIN)
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-100 border-t border-gray-200 text-center py-4 text-sm text-gray-500">
+        &copy; 2026 Universidad UNIVIEN.
+    </footer>
+</body>
+</html>
